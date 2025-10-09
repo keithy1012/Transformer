@@ -1,18 +1,13 @@
 from utils import get_position_encoding
 import numpy as np
-import Embedding
-import EncoderLayer
+from Embedding import Embedding
+from EncoderLayer import EncoderLayer
 D_MODEL = 64
-NUM_HEADS = 4
-D_FF = 256
-NUM_LAYERS = 2
-SRC_VOCAB = 1000
-TGT_VOCAB = 1000
-MAX_LEN = 128
-PAD = 0
 
 class Encoder:
     def __init__(self, vocab, d_model, num_layers, num_heads, d_ff, max_len):
+        print(vocab)
+        print(d_model)
         self.embedding = Embedding(vocab, d_model)
         self.layers = [EncoderLayer(d_model, num_heads, d_ff) for _ in range(num_layers)]
         self.pos_enc = get_position_encoding(d_model=d_model, max_len=max_len)

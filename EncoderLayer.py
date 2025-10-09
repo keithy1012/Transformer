@@ -1,6 +1,6 @@
-import MultiHeadAttention
-import FeedForward
-import NormalizationLayer
+from MultiHeadAttention import MultiHeadAttention
+from FeedForward import FeedForward
+from NormalizationLayer import NormalizationLayer
 class EncoderLayer:
     def __init__(self, d_model, num_heads, d_ff):
         self.mha = MultiHeadAttention(d_model, num_heads)

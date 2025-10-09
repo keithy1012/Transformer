@@ -1,7 +1,7 @@
 from utils import get_position_encoding
 import numpy as np
-import Embedding
-import DecoderLayer
+from Embedding import Embedding
+from DecoderLayer import DecoderLayer
 D_MODEL = 64
 NUM_HEADS = 4
 D_FF = 256

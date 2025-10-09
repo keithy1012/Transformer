@@ -22,12 +22,14 @@ class MultiHeadAttention:
     
     def scaled_dot_product_attention(self, Q, K, V, mask=None):
         d_k = Q.shape[-1]
-        scores = (Q @ K.transpose(0, 1, 3, 2)) / np.sqrt(d_k)
+        scores = np.matmul(Q, K.transpose(0, 1, 3, 2)) / np.sqrt(d_k)
         if mask is not None:
-            mask = mask[:, None, :, :]
-            scores = np.where(mask, -1e9, scores)
+            # ensure mask broadcastable to (B, 1, S, S)
+            while mask.ndim < scores.ndim:
+                mask = mask[:, None, ...]
+            scores = np.where(mask == 0, -1e9, scores)
         attn = softmax(scores, axis=-1)
-        out = attn @ V
+        out = np.matmul(attn, V)
         return out, attn
 
     def __call__(self, q, k, v, mask=None):
